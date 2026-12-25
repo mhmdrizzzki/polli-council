@@ -1,3 +1,5 @@
+[![Made with pollinations.ai](https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg)](https://pollinations.ai/?ref=badge)
+
 # The Quiet Council
 
 A small, deliberate room for one real question.
@@ -9,6 +11,8 @@ Ask something you are trying to decide, understand, or say out loud. Three voice
 - **The Skeptic** — assumptions, risks, evidence.
 
 Built for the Pollinations **Council of Voices** quest ([#23940](https://github.com/pollinations/pollinations/issues/23940)). It is a static browser app; Pollinations is its only backend.
+
+![The Quiet Council](screenshot.png)
 
 ## Run locally
 
