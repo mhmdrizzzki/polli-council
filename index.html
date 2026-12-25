@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="The Quiet Council — ask one real-life question and hear three distinct voices answer it together." />
+  <title>The Quiet Council</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4efe6;
+      --muted: #a79f93;
+      --line: rgba(244, 239, 230, .14);
+      --panel: rgba(24, 21, 28, .72);
+      --plum: #b994ff;
+      --rose: #ff9fbd;
+      --gold: #f3cf8a;
+      --mint: #9fe3cf;
+      --bg: #0b0910;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1100px 560px at 12% -10%, rgba(185, 148, 255, .16), transparent 60%),
+        radial-gradient(900px 500px at 88% 18%, rgba(255, 159, 189, .12), transparent 62%),
+        radial-gradient(800px 500px at 50% 110%, rgba(159, 227, 207, .08), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .grain {
+      position: fixed; inset: 0; pointer-events: none; opacity: .18; z-index: 3;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; position: relative; z-index: 2; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 26px 0 10px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .mark { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; background: rgba(255,255,255,.03); box-shadow: inset 0 0 24px rgba(185,148,255,.16); }
+    .mark svg { width: 18px; height: 18px; }
+    .brand b { font-family: var(--serif); font-weight: 500; letter-spacing: -.02em; font-size: 17px; }
+    .brand span { color: var(--muted); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; display: block; margin-top: 2px; }
+    .connect { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; min-height: 38px; }
+    .connect-note { color: var(--muted); font-size: 12px; }
+    main { padding: 54px 0 44px; }
+    .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 14px; }
+    h1 { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; font-size: clamp(42px, 7vw, 84px); line-height: .96; max-width: 900px; }
+    h1 em { color: var(--plum); font-style: italic; }
+    .lede { margin: 24px 0 0; max-width: 620px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .composer { margin-top: 42px; padding: 10px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)); box-shadow: 0 30px 80px rgba(0,0,0,.28); backdrop-filter: blur(14px); }
+    textarea { width: 100%; min-height: 116px; resize: vertical; border: 0; outline: 0; color: var(--ink); background: transparent; padding: 18px 18px 10px; font: 16px/1.6 var(--sans); }
+    textarea::placeholder { color: #7d756b; }
+    .composer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 6px 18px; }
+    .hint { color: var(--muted); font-size: 12px; }
+    button.ask { border: 1px solid rgba(185,148,255,.38); background: var(--plum); color: #17101f; border-radius: 999px; padding: 11px 18px 11px 20px; font: 600 13px var(--sans); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease; box-shadow: 0 8px 30px rgba(185,148,255,.22); }
+    button.ask:hover { transform: translateY(-1px); box-shadow: 0 12px 36px rgba(185,148,255,.3); }
+    button.ask:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+    button.ask svg { width: 15px; height: 15px; }
+    .samples { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .samples span { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
+    .sample { border: 1px solid var(--line); background: transparent; color: #cfc6ba; border-radius: 999px; padding: 7px 11px; font: 12px var(--sans); cursor: pointer; }
+    .sample:hover { border-color: rgba(185,148,255,.5); color: var(--ink); }
+    .status { min-height: 24px; margin-top: 16px; color: var(--muted); font-size: 13px; }
+    .status.err { color: #ffb3b3; }
+    .council { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+    .voice { min-height: 260px; padding: 22px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); position: relative; overflow: hidden; opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+    .voice.show { opacity: 1; transform: none; }
+    .voice::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .8; }
+    .voice:nth-child(1) { --accent: var(--mint); }
+    .voice:nth-child(2) { --accent: var(--rose); }
+    .voice:nth-child(3) { --accent: var(--gold); }
+    .voice-head { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .sigil { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); font: 13px var(--serif); }
+    .voice h2 { margin: 0; font: 500 15px var(--serif); letter-spacing: -.01em; }
+    .voice .role { margin-left: auto; color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+    .voice p { margin: 0; color: #ded6cb; font-size: 14px; line-height: 1.72; white-space: pre-wrap; }
+    .voice .empty { color: #756d63; font-style: italic; }
+    .voice .typing { display: inline-flex; gap: 4px; align-items: center; color: var(--muted); font-size: 13px; }
+    .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); animation: blink 1.2s infinite; }
+    .dot:nth-child(2) { animation-delay: .15s; } .dot:nth-child(3) { animation-delay: .3s; }
+    @keyframes blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+    footer { padding: 28px 0 36px; color: #71695f; font-size: 11px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    footer a { color: #a79f93; text-decoration: none; border-bottom: 1px solid rgba(167,159,147,.25); }
+    @media (max-width: 800px) { .council { grid-template-columns: 1fr; } .voice { min-height: 0; } main { padding-top: 34px; } header { align-items: flex-start; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./" aria-label="The Quiet Council home">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18"/></svg></span>
+        <span><b>The Quiet Council</b><span>a pollinations quest</span></span>
+      </a>
+      <div class="connect">
+        <span class="connect-note" id="connectNote">Your account. Your budget.</span>
+        <polli-connect budget="2" expiry="1" models="text" permissions="profile" label="Connect to ask"></polli-connect>
+      </div>
+    </header>
+    <main>
+      <p class="eyebrow">One question · three minds</p>
+      <h1>Bring a question.<br /><em>Leave with a view.</em></h1>
+      <p class="lede">The Quiet Council is a small, deliberate room. Ask something real, and three voices answer from different angles — the practical, the poetic, the skeptical. No feed. No noise. Just a table and a question.</p>
+      <section class="composer" aria-label="Ask the council">
+        <label for="question" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your question</label>
+        <textarea id="question" maxlength="1200" placeholder="What are you trying to decide, understand, or say out loud?"></textarea>
+        <div class="composer-row"><span class="hint">Signed-in requests use your own Pollinations balance.</span><button class="ask" id="ask" type="button">Ask the council <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
+      </section>
+      <div class="samples" aria-label="Example questions"><span>Try</span><button class="sample" type="button">Should I move to a new city for a job I’m not sure about?</button><button class="sample" type="button">How do I tell a friend they hurt me without making it a fight?</button><button class="sample" type="button">Is it worth finishing a project nobody asked for?</button></div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <section class="council" id="council" aria-label="The council's answers">
+        <article class="voice" data-voice="pragmatist" aria-live="polite"><div class="voice-head"><span class="sigil">P</span><h2>The Pragmatist</h2><span class="role">ground</span></div><p class="body"><span class="empty">Waiting for a question.</span></p></article>
+        <article class="voice" data-voice="poet" aria-live="polite"><div class="voice-head"><span class="sigil">V</span><h2>The Poet</h2><span class="role">texture</span></div><p class="body"><span class="empty">Waiting for a question.</span></p></article>
+        <article class="voice" data-voice="skeptic" aria-live="polite"><div class="voice-head"><span class="sigil">S</span><h2>The Skeptic</h2><span class="role">edges</span></div><p class="body"><span class="empty">Waiting for a question.</span></p></article>
+      </section>
+    </main>
+    <footer><span>Built for the <a href="https://github.com/pollinations/pollinations/issues/23940" target="_blank" rel="noreferrer">Council of Voices</a> quest · Pollinations is the only backend.</span><span>No accounts stored here. Your key lives in this tab.</span></footer>
+  </div>
+  <script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.54/dist/connect.js"></script>
+  <script>
+    const VOICES = [
+      { key: "pragmatist", system: "You are the Pragmatist on a small council. Answer the user's question with grounded, practical judgment. Name the real constraint, the trade-off, and one concrete next step. Be warm but unsentimental. Do not mention being an AI. Use two short paragraphs, under 120 words total." },
+      { key: "poet", system: "You are the Poet on a small council. Answer the user's question by noticing the human texture inside it: the feeling, the image, the thing they may not have said. Be specific, not florid. Do not mention being an AI. Use two short paragraphs, under 120 words total." },
+      { key: "skeptic", system: "You are the Skeptic on a small council. Answer the user's question by testing its assumptions. Name what could go wrong, what is being avoided, and what evidence would change the answer. Be candid but not cruel. Do not mention being an AI. Use two short paragraphs, under 120 words total." },
+    ];
+    const MODEL = "openai/gpt-5.4-nano";
+    const question = document.querySelector("#question"), ask = document.querySelector("#ask"), status = document.querySelector("#status");
+    const cards = Object.fromEntries([...document.querySelectorAll(".voice")].map((el) => [el.dataset.voice, el]));
+    let apiKey = null, busy = false;
+    const connect = document.querySelector("polli-connect");
+    connect?.addEventListener("change", () => { apiKey = connect.apiKey || null; document.querySelector("#connectNote").textContent = apiKey ? "Connected. Your balance, your call." : "Your account. Your budget."; if (apiKey) status.textContent = "Connected. Ask when you're ready."; });
+    const setStatus = (text, isError = false) => { status.textContent = text; status.classList.toggle("err", isError); };
+    const cardFor = (voice) => cards[voice.key].querySelector(".body");
+    const setLoading = (voice) => { cardFor(voice).innerHTML = '<span class="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span> thinking</span>'; cards[voice.key].classList.add("show"); };
+    const setAnswer = (voice, text) => { const body = cardFor(voice); body.textContent = text.trim(); body.classList.remove("empty"); cards[voice.key].classList.add("show"); };
+    const setError = (voice, text) => { const body = cardFor(voice); body.textContent = text; body.classList.add("empty"); cards[voice.key].classList.add("show"); };
+    async function askVoice(voice, text) {
+      setLoading(voice);
+      const res = await fetch("https://gen.pollinations.ai/v1/chat/completions", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` }, body: JSON.stringify({ model: MODEL, temperature: 0.85, max_tokens: 260, messages: [{ role: "system", content: voice.system }, { role: "user", content: text }] }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error?.message || data?.message || `Request failed (${res.status})`);
+      const answer = data?.choices?.[0]?.message?.content;
+      if (!answer) throw new Error("The voice returned no answer.");
+      setAnswer(voice, answer);
+    }
+    async function run() {
+      if (busy) return;
+      const text = question.value.trim();
+      if (!text) { setStatus("Give the council something to answer.", true); question.focus(); return; }
+      if (!apiKey) { setStatus("Connect your Pollinations account first — the button is at the top right.", true); connect?.focus?.(); return; }
+      busy = true; ask.disabled = true; setStatus("The council is listening…");
+      for (const voice of VOICES) { cardFor(voice).innerHTML = '<span class="empty">Waiting for a question.</span>'; cards[voice.key].classList.remove("show"); }
+      try {
+        await Promise.all(VOICES.map(async (voice) => { try { await askVoice(voice, text); } catch (error) { setError(voice, error.message || "This voice could not answer."); } }));
+        setStatus("Three answers. Take what is useful.");
+      } catch (error) { setStatus(error.message || "Something interrupted the council.", true); }
+      finally { busy = false; ask.disabled = false; }
+    }
+    ask.addEventListener("click", run);
+    question.addEventListener("keydown", (event) => { if ((event.metaKey || event.ctrlKey) && event.key === "Enter") run(); });
+    document.querySelectorAll(".sample").forEach((button) => button.addEventListener("click", () => { question.value = button.textContent.trim(); question.focus(); }));
+    question.addEventListener("input", () => { if (status.classList.contains("err")) setStatus(""); });
+  </script>
+</body>
+</html>
