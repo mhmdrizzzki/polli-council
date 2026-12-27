@@ -148,6 +148,7 @@
       const answer = data?.choices?.[0]?.message?.content;
       if (!answer) throw new Error("The voice returned no answer.");
       setAnswer(voice, answer);
+      return true;
     }
     async function run() {
       if (busy) return;
@@ -157,8 +158,15 @@
       busy = true; ask.disabled = true; setStatus("The council is listening…");
       for (const voice of VOICES) { cardFor(voice).innerHTML = '<span class="empty">Waiting for a question.</span>'; cards[voice.key].classList.remove("show"); }
       try {
-        await Promise.all(VOICES.map(async (voice) => { try { await askVoice(voice, text); } catch (error) { setError(voice, error.message || "This voice could not answer."); } }));
-        setStatus("Three answers. Take what is useful.");
+        const outcomes = await Promise.all(VOICES.map(async (voice) => {
+          try { await askVoice(voice, text); return true; }
+          catch (error) { setError(voice, error.message || "This voice could not answer."); return false; }
+        }));
+        const answered = outcomes.filter(Boolean).length;
+        if (answered === VOICES.length) setStatus("Three answers. Take what is useful.");
+        else if (answered === 2) setStatus("Two answers. One voice stayed quiet.", true);
+        else if (answered === 1) setStatus("One answer. Two voices stayed quiet.", true);
+        else setStatus("No answers this time. Try the council again.", true);
       } catch (error) { setStatus(error.message || "Something interrupted the council.", true); }
       finally { busy = false; ask.disabled = false; }
     }
